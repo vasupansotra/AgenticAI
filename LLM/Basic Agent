@@ -1,0 +1,50 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
+os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
+
+
+from langchain.agents import create_agent
+
+def get_weather(city:str)->str:
+    """A mock function to get weather information for a given city."""
+    return f"The current weather in {city} is sunny with a temperature of 25°C."
+
+agent=create_agent(
+    model="gpt-5",
+    tools=[get_weather],
+    system_prompt="You are a helpful assistant that provides information about the world."
+)
+agent
+
+agent.invoke({"messages":[{"role":"user","content":"What's the weather like in New York?"}]})
+
+
+from dotenv import load_dotenv
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain.agents import create_agent
+from langchain.tools import tool
+load_dotenv()
+
+
+
+
+@tool
+def get_weather(city: str) -> str:
+    """Get current weather information for a city."""
+    return f"The current weather in {city} is sunny with a temperature of 25°C."
+
+llm = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash"
+)
+agent = create_agent(
+    model=llm,
+    tools=[get_weather]
+)
+
+
+agent.invoke({"messages":"What is the weather like in New York?"})
+
+response["messages"][-1].content
+
+print("Agent Created Successfully!")
