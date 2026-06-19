@@ -1,0 +1,61 @@
+### Model Integration with OpenAI Google Gemini and Groq
+
+import os
+from dotenv import load_dotenv
+os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
+os.environ["Google_API_KEY"] = os.getenv("Google_API_KEY")
+os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
+
+
+### OpenAI Model Integration
+from langchain.chat_models import init_chat_model
+model = init_chat_model("gpt-4.1")
+model
+
+response=model.invoke("How are You")
+response.content
+
+### ChatOpenAi
+from langchain_openai import ChatOpenAI
+model = ChatOpenAI(model="gpt-4o-mini")
+response=model.invoke("why do parrots talk")
+response.content
+
+
+
+###  Google Gemini Model Integration
+import os
+from langchain.chat_models import init_chat_model
+model = init_chat_model("google_genai:gemini-2.5-flash-lite")
+model
+
+response=model.invoke("why do parots talk")
+response.content
+
+
+
+### ChatGoogleGenai
+
+from langchain_google_genai import ChatGoogleGenerativeAI
+model = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite")
+response = model.invoke("why do parrots talk")
+response.content
+
+
+
+###    Groq Model Integration
+import os
+from langchain.chat_models import init_chat_model
+os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
+
+model = init_chat_model("groq:llama-3.3-70b-versatile")
+response = model.invoke("What is the capital of France?")
+response.content
+
+
+###ChatGroq
+import os
+from langchain_groq import ChatGroq
+model = ChatGroq(model="llama-3.3-70b-versatile")
+response = model.invoke("What is the capital of France?")
+response.content
