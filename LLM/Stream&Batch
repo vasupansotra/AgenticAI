@@ -1,0 +1,28 @@
+### Stream -> Data is processed continuously, one-by-one, in real-time as it arrives
+
+import os
+from langchain_groq import ChatGroq
+model = ChatGroq(model="llama-3.3-70b-versatile")
+
+for chunk in model.stream("Why do parots have colorful feathers?"):
+    print(chunk.text,end="|", flush=True)
+
+### Batch -> Data is collected over time and processed all at once, in bulk, as a single group
+
+responses = model.batch([
+    "How do parrots talk?",
+    "What is the capital of France?",
+    "What is the weather like today?"
+])
+for response in responses:
+    print(response)
+
+
+model.batch([
+    "How do parrots talk?",
+    "What is the capital of France?",
+    "What is the weather like today?"
+    "What is the population of India?",
+],
+config={'max_concurrency': 2} #limit to 2 parallel calls
+)
