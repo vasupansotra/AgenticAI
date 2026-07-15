@@ -1,0 +1,90 @@
+### Model Intialization
+import os
+from langchain_groq import ChatGroq
+model = ChatGroq(model="llama-3.3-70b-versatile")
+response = model.invoke("What is the capital of France?")
+response.content
+
+### Main Exercise
+
+-> Folder and file creation
+import os
+
+if not os.path.exists("./reports/"):
+    os.makedirs("./reports/")
+
+# पहली टेस्ट फाइल
+with open("./reports/report1.txt", "w") as f:
+    f.write("Artificial Intelligence (AI) is transforming industries globally. Automation reduces human effort and increases efficiency. Python is widely used for AI development due to its rich libraries and simplicity.")
+
+# दूसरी टेस्ट फाइल
+with open("./reports/report2.txt", "w") as f:
+    f.write("Quantum computing operates on the principles of quantum mechanics. Unlike classical bits, qubits can exist in multiple states simultaneously. This technology will revolutionize cryptography and data analysis.")
+
+print("Test .txt files created inside 'reports' folder!")
+
+
+-> summary for text
+import os
+from langchain_groq import ChatGroq
+
+model = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.3)
+
+if not os.path.exists("./reports/"):
+    os.makedirs("./reports/")
+
+files = [f for f in os.listdir("./reports/") if f.endswith(".txt")]
+
+if not files:
+    print("The 'reports' folder is currently empty.")
+    print("Please place your .txt files inside the 'reports' folder and run this script again.")
+else:
+    for file in files:
+        text = open(f"./reports/{file}").read()
+        
+        messages = [
+            {"role": "system", "content": "You summarize technical documents in exactly 3 bullet points. Use formal technical language."},
+            {"role": "user", "content": text}
+        ]
+        
+        response = model.invoke(messages)
+        
+        summary = response.content
+        print(f"Summary for {file}:")
+        print(summary)
+        print("-" * 50)
+
+-> summary for csv
+import os
+import csv
+from langchain_groq import ChatGroq
+
+model = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.3)
+
+if not os.path.exists("./reports/"):
+    os.makedirs("./reports/")
+
+files = [f for f in os.listdir("./reports/") if f.endswith(".txt")]
+
+if not files:
+    print("The 'reports' folder is currently empty.")
+    print("Please place your .txt files inside the 'reports' folder and run this script again.")
+else:
+    with open("summaries.csv", mode="w", newline="", encoding="utf-8") as csv_file:
+        writer = csv.writer(csv_file)
+        writer.writerow(["Filename", "Summary"])
+        
+        for file in files:
+            text = open(f"./reports/{file}").read()
+            
+            messages = [
+                {"role": "system", "content": "You summarize technical documents in exactly 3 bullet points. Use formal technical language."},
+                {"role": "user", "content": text}
+            ]
+            
+            response = model.invoke(messages)
+            summary = response.content
+            
+            writer.writerow([file, summary])
+            
+    print("All summaries have been successfully saved to 'summaries.csv'.")
