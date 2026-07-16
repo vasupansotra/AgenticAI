@@ -1,3 +1,4 @@
+-> model integration
 import os
 from langchain.chat_models import init_chat_model
 os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
@@ -5,3 +6,18 @@ os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
 model = init_chat_model("groq:llama-3.3-70b-versatile")
 response = model.invoke("what is the weather of jammu")
 response.content
+
+-> stream
+
+for chunk in model.stream("what is the weather of jammu?"):
+    print(chunk.text,end=" ",flush=True)
+
+-> batch
+
+input = model.batch([
+    "what is the weather of jammu?",
+    "what is the weather of delhi?"
+    "what is the weather of mumbai?"
+])
+for answer in input:
+    print(answer.content)
